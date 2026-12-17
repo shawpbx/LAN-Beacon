@@ -1,5 +1,8 @@
 <img width="2560" height="1440" alt="fleet-LAN_Beacon" src="https://github.com/user-attachments/assets/cd2b4a6f-c54f-456c-a928-53814ddb98b0" />
+
 # LAN Beacon for Pi-Star & WPSD Hotspots
+
+> Just playing around. Please use Pi-Star or WPSD for a production install.
 
 A **zero-dependency Python 3 + PHP** drop-in UDP Fleet Beacon and Status Dashboard engineered specifically for **Pi-Star** and **WPSD** Raspberry Pi hotspots.
 
@@ -169,3 +172,9 @@ sudo ./install-pistar-wpsd.sh --uninstall
 2. **Duplicate Color Code / NAC on Same Frequency:** Flags critical collisions when two RF nodes share both a frequency and DMR Color Code or P25 NAC.
 3. **Duplicate DMR ID without Unique ESSID:** Flags critical conflicts when two hotspots share the exact same 7-digit or 9-digit DMR ID (valid unique 2-digit ESSIDs like `310123401` vs `310123402` pass cleanly).
 4. **Colliding Gateway UDP Ports:** Flags critical bind collisions on the same IP and LAN warnings when multiple gateways share `LocalPort`, `RemotePort`, or `RptPort` values.
+
+---
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0** — see the [LICENSE](LICENSE) file for details.

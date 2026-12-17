@@ -4,6 +4,7 @@ import radioBeaconService from '../../beacon-package/radio-beacon.service?raw';
 import installScriptSh from '../../beacon-package/install-pistar-wpsd.sh?raw';
 import readmeMd from '../../README.md?raw';
 import creditsMd from '../../CREDITS.md?raw';
+import licenseText from '../../LICENSE?raw';
 
 export interface PackageFileSpec {
   id: string;
@@ -89,5 +90,16 @@ export const PACKAGE_FILES: PackageFileSpec[] = [
       'Acknowledgments and inspiration from the open-source amateur radio digital voice community.',
     runtimeNote: 'Project credits & acknowledgments',
     content: creditsMd,
+  },
+  {
+    id: 'LICENSE',
+    filename: 'LICENSE',
+    targetPath: 'LICENSE',
+    mode: 0o644,
+    modeLabel: '0644',
+    language: 'GNU GPLv3',
+    summary: 'GNU General Public License v3.0.',
+    runtimeNote: 'GPL-3.0 open-source license',
+    content: licenseText,
   },
 ];

@@ -1,0 +1,6 @@
+{
+  "name": "LAN Beacon for Pi-Star & WPSD",
+  "description": "Zero-dependency Python 3 + PHP drop-in UDP fleet beacon, collision detector, and status dashboard for Pi-Star and WPSD hotspots.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,23 @@
+[Unit]
+Description=Pi-Star / WPSD LAN Fleet UDP Beacon Daemon
+Documentation=https://github.com/shawpbx/lan-beacon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+
+# Restore /var/www/dashboard/fleet.php if a Pi-Star or WPSD dashboard update removed or overwrote it.
+# Handles read-only root filesystems safely by temporarily remounting RW only when restoration is needed.
+ExecStartPre=/bin/sh -c 'SRC="/usr/local/share/radio-beacon/fleet.php"; DST="/var/www/dashboard/fleet.php"; if [ -f "$SRC" ] && [ -d "/var/www/dashboard" ] && ! cmp -s "$SRC" "$DST" 2>/dev/null; then WAS_RO=0; if awk '\''$2 == "/" { print $4 }'\'' /proc/mounts | grep -Eq "(^|,)ro(,|$)"; then WAS_RO=1; if command -v rpi-rw >/dev/null 2>&1; then rpi-rw >/dev/null 2>&1; else mount -o remount,rw /; fi; fi; cp -f "$SRC" "$DST" && chmod 0644 "$DST" && (id -u www-data >/dev/null 2>&1 && chown www-data:www-data "$DST" || true); sync; if [ "$WAS_RO" -eq 1 ]; then if command -v rpi-ro >/dev/null 2>&1; then rpi-ro >/dev/null 2>&1; else mount -o remount,ro /; fi; fi; fi'
+
+ExecStart=/usr/bin/python3 -u /usr/local/sbin/radio-beacon.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

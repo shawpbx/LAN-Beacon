@@ -1,6 +1,6 @@
 # Inspiration
 
-MultiStarConsole is inspired by the open-source amateur radio digital voice ecosystem and the software, firmware, and community work of:
+LAN BEACON is inspired by the open-source amateur radio digital voice ecosystem and the software, firmware, and community work of:
 
 - **Andy (MW0MWZ)**
 - **Jonathan Naylor (G4KLX)**

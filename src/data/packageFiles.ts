@@ -3,6 +3,7 @@ import fleetPhp from '../../beacon-package/fleet.php?raw';
 import radioBeaconService from '../../beacon-package/radio-beacon.service?raw';
 import installScriptSh from '../../beacon-package/install-pistar-wpsd.sh?raw';
 import readmeMd from '../../README.md?raw';
+import creditsMd from '../../CREDITS.md?raw';
 
 export interface PackageFileSpec {
   id: string;
@@ -76,5 +77,17 @@ export const PACKAGE_FILES: PackageFileSpec[] = [
       'Complete Pi-Star & WPSD installation walkthrough, firewall rules for UDP 49888, update-resilience behavior, and standardized JSON beacon wire specification.',
     runtimeNote: 'Deployment & protocol documentation',
     content: readmeMd,
+  },
+  {
+    id: 'CREDITS.md',
+    filename: 'CREDITS.md',
+    targetPath: 'CREDITS.md',
+    mode: 0o644,
+    modeLabel: '0644',
+    language: 'Markdown',
+    summary:
+      'Acknowledgments and inspiration from the open-source amateur radio digital voice community.',
+    runtimeNote: 'Project credits & acknowledgments',
+    content: creditsMd,
   },
 ];

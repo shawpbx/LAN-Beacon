@@ -73,17 +73,32 @@ export const InstallGuideView: React.FC<InstallGuideViewProps> = ({ onDownloadBu
       {/* Step 1 */}
       <section className="space-y-3">
         <h2 className="text-base font-semibold text-[#E6EDF3]">
-          01. Copy the Bundle to Your Hotspot
+          01. Direct Install from GitHub (Recommended)
         </h2>
         <p className="text-sm text-[#94A3B8]">
-          Download <code className="font-mono text-xs text-[#D0DAE5]">pistar-wpsd-lan-beacon.tar</code>{' '}
-          and copy it onto your Raspberry Pi using <code className="font-mono text-xs text-[#D0DAE5]">scp</code>.
-          Writing to <code className="font-mono text-xs text-[#D0DAE5]">/tmp</code> works even while the
-          root partition is read-only.
+          Clone{' '}
+          <a
+            href="https://github.com/shawpbx/LAN-Beacon"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sky-400 hover:underline font-mono text-xs"
+          >
+            https://github.com/shawpbx/LAN-Beacon
+          </a>{' '}
+          into <code className="font-mono text-xs text-[#D0DAE5]">/tmp</code> (safe on read-only
+          root filesystems) and run the installer. It detects{' '}
+          <code className="font-mono text-xs text-[#D0DAE5]">rpi-rw</code>, installs all files,
+          enables <code className="font-mono text-xs text-[#D0DAE5]">radio-beacon.service</code>,
+          and restores <code className="font-mono text-xs text-[#D0DAE5]">rpi-ro</code> via an{' '}
+          <code className="font-mono text-xs text-[#D0DAE5]">EXIT</code> trap.
         </p>
         <CommandBlock
-          title="Transfer Archive from Workstation"
-          command={`scp pistar-wpsd-lan-beacon.tar pi-star@<HOTSPOT_IP>:/tmp/`}
+          title="Install on Pi-Star or WPSD via SSH"
+          command={`ssh pi-star@<HOTSPOT_IP>
+git clone https://github.com/shawpbx/LAN-Beacon.git /tmp/LAN-Beacon
+cd /tmp/LAN-Beacon/beacon-package
+chmod +x install-pistar-wpsd.sh
+sudo ./install-pistar-wpsd.sh`}
           note="Replace pi-star with your WPSD SSH username if customized."
         />
       </section>
@@ -91,19 +106,19 @@ export const InstallGuideView: React.FC<InstallGuideViewProps> = ({ onDownloadBu
       {/* Step 2 */}
       <section className="space-y-3">
         <h2 className="text-base font-semibold text-[#E6EDF3]">
-          02. Extract and Run the Read-Only Safe Installer
+          02. Offline Install via .tar Bundle (Optional)
         </h2>
         <p className="text-sm text-[#94A3B8]">
-          The installer detects whether <code className="font-mono text-xs text-[#D0DAE5]">/</code> is
-          mounted read-only, invokes <code className="font-mono text-xs text-[#D0DAE5]">rpi-rw</code>{' '}
-          (or <code className="font-mono text-xs text-[#D0DAE5]">mount -o remount,rw /</code>), installs
-          all files, enables <code className="font-mono text-xs text-[#D0DAE5]">radio-beacon.service</code>,
-          and restores <code className="font-mono text-xs text-[#D0DAE5]">rpi-ro</code> via an{' '}
-          <code className="font-mono text-xs text-[#D0DAE5]">EXIT</code> trap when complete.
+          For portable hotspots without internet access, download{' '}
+          <code className="font-mono text-xs text-[#D0DAE5]">pistar-wpsd-lan-beacon.tar</code>{' '}
+          and transfer it via <code className="font-mono text-xs text-[#D0DAE5]">scp</code>:
         </p>
         <CommandBlock
-          title="Install on Pi-Star or WPSD via SSH"
-          command={`ssh pi-star@<HOTSPOT_IP>
+          title="Transfer & Install Offline Archive"
+          command={`# From your workstation:
+scp pistar-wpsd-lan-beacon.tar pi-star@<HOTSPOT_IP>:/tmp/
+
+# On the hotspot via SSH:
 mkdir -p /tmp/lan-beacon
 tar -xf /tmp/pistar-wpsd-lan-beacon.tar -C /tmp/lan-beacon
 cd /tmp/lan-beacon

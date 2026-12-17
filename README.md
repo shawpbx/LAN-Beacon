@@ -20,40 +20,41 @@ It interoperates seamlessly on your LAN with Node.js / TypeScript consoles—inc
 
 ## Installation Instructions (Pi-Star & WPSD)
 
-No `pip`, no `apt`, and no internet access are required on the hotspot.
+No `pip` or `apt` packages are required on the hotspot. Everything installs cleanly from `/tmp` (`tmpfs`), even when your Pi-Star or WPSD root filesystem is mounted read-only.
 
-### 1. Transfer the Package to Your Hotspot
+### Option A: Direct Install from GitHub (Recommended)
 
-Copy the `beacon-package` directory (or the downloaded `pistar-wpsd-lan-beacon.tar` archive from the web workbench) to your Raspberry Pi via `scp`:
-
-```bash
-# Option A: Using the bundled tar archive
-scp pistar-wpsd-lan-beacon.tar pi-star@<HOTSPOT_IP>:/tmp/
-
-# Option B: Copying the beacon-package folder directly
-scp -r beacon-package pi-star@<HOTSPOT_IP>:/tmp/lan-beacon
-```
-
-*(On WPSD images, substitute your SSH username if different from `pi-star`.)*
-
-### 2. Extract and Run the Read-Only Safe Installer
-
-SSH into your Pi-Star or WPSD hotspot and run `install-pistar-wpsd.sh` with `sudo`:
+SSH into your Pi-Star or WPSD hotspot and run:
 
 ```bash
 ssh pi-star@<HOTSPOT_IP>
 
-# If you uploaded the tar archive:
-mkdir -p /tmp/lan-beacon
-tar -xf /tmp/pistar-wpsd-lan-beacon.tar -C /tmp/lan-beacon
-cd /tmp/lan-beacon
-
-# Run the installer:
+git clone https://github.com/shawpbx/LAN-Beacon.git /tmp/LAN-Beacon
+cd /tmp/LAN-Beacon/beacon-package
 chmod +x install-pistar-wpsd.sh
 sudo ./install-pistar-wpsd.sh
 ```
 
-What the installer does automatically:
+*(On WPSD images, substitute your SSH username if different from `pi-star`.)*
+
+### Option B: Offline Install via `.tar` Bundle (No Internet on Hotspot)
+
+If your portable hotspot has no internet access, download `pistar-wpsd-lan-beacon.tar` (or clone [https://github.com/shawpbx/LAN-Beacon](https://github.com/shawpbx/LAN-Beacon) on another machine) and copy it over via `scp`:
+
+```bash
+# From your workstation:
+scp pistar-wpsd-lan-beacon.tar pi-star@<HOTSPOT_IP>:/tmp/
+
+# On the hotspot via SSH:
+mkdir -p /tmp/lan-beacon
+tar -xf /tmp/pistar-wpsd-lan-beacon.tar -C /tmp/lan-beacon
+cd /tmp/lan-beacon
+chmod +x install-pistar-wpsd.sh
+sudo ./install-pistar-wpsd.sh
+```
+
+### What the Installer Does Automatically
+
 1. Detects if `/` is currently mounted read-only (`/proc/mounts`).
 2. Remounts `/` read-write using `rpi-rw` (falling back to `mount -o remount,rw /`).
 3. Installs `radio-beacon.py` to `/usr/local/sbin/radio-beacon.py` (`0755`).
@@ -61,7 +62,7 @@ What the installer does automatically:
 5. Installs and enables `radio-beacon.service`, then starts the daemon immediately.
 6. Restores `/` back to read-only (`rpi-ro`) via an `EXIT` trap if it started read-only—even if an error occurs.
 
-### 3. Verify the Installation
+### Verify the Installation
 
 Check the systemd service and live JSON output:
 

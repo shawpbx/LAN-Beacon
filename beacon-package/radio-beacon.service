@@ -1,6 +1,6 @@
 [Unit]
 Description=Pi-Star / WPSD LAN Fleet UDP Beacon Daemon
-Documentation=https://github.com/shawpbx/lan-beacon
+Documentation=https://github.com/shawpbx/LAN-Beacon
 After=network-online.target
 Wants=network-online.target
 

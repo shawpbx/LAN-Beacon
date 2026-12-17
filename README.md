@@ -1,3 +1,4 @@
+<img width="2560" height="1440" alt="LAN Beacon" src="https://github.com/user-attachments/assets/2c3a38b0-7bdc-4e09-8ee1-3c00c616d7ee" />
 # LAN Beacon for Pi-Star & WPSD Hotspots
 
 A **zero-dependency Python 3 + PHP** drop-in UDP Fleet Beacon and Status Dashboard engineered specifically for **Pi-Star** and **WPSD** Raspberry Pi hotspots.

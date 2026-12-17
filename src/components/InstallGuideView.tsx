@@ -96,7 +96,7 @@ export const InstallGuideView: React.FC<InstallGuideViewProps> = ({ onDownloadBu
           title="Install on Pi-Star or WPSD via SSH"
           command={`ssh pi-star@<HOTSPOT_IP>
 git clone https://github.com/shawpbx/LAN-Beacon.git /tmp/LAN-Beacon
-cd /tmp/LAN-Beacon/beacon-package
+cd /tmp/LAN-Beacon
 chmod +x install-pistar-wpsd.sh
 sudo ./install-pistar-wpsd.sh`}
           note="Replace pi-star with your WPSD SSH username if customized."

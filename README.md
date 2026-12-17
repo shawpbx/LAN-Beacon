@@ -30,7 +30,7 @@ SSH into your Pi-Star or WPSD hotspot and run:
 ssh pi-star@<HOTSPOT_IP>
 
 git clone https://github.com/shawpbx/LAN-Beacon.git /tmp/LAN-Beacon
-cd /tmp/LAN-Beacon/beacon-package
+cd /tmp/LAN-Beacon
 chmod +x install-pistar-wpsd.sh
 sudo ./install-pistar-wpsd.sh
 ```
